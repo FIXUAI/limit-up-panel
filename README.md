@@ -11,18 +11,12 @@
 
 ## 项目截图
 
-> 你可以把实际截图放到 `assets/` 目录，然后取消下面示例的注释或替换路径。
+![主菜单](./assets/menu.png)
 
-```md
-![主菜单](assets/menu.png)
-![网卡选择](assets/iface-select.png)
-![状态查看](assets/status.png)
-```
+![网卡选择](./assets/iface-select.png)
 
-当前建议截图文件名：
-- `assets/menu.png`
-- `assets/iface-select.png`
-- `assets/status.png`
+![状态查看](./assets/status.png)
+
 
 ## 功能特点
 
