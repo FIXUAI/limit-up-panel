@@ -1,12 +1,36 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SRC_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
-SCRIPT_SRC="$SRC_DIR/debian12-upload-limit.sh"
-CONFIG_SRC="$SRC_DIR/upload-limit.conf"
+REPO_RAW_BASE="https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main"
 INSTALL_BIN="/usr/local/bin/limit-up"
 INSTALL_DIR="/etc/limit-up"
-INSTALL_CFG="$INSTALL_DIR/upload-limit.conf"
+CONFIG_PATH="$INSTALL_DIR/upload-limit.conf"
+TMP_SCRIPT="$(mktemp)"
+TMP_CONFIG="$(mktemp)"
+
+cleanup() {
+  rm -f "$TMP_SCRIPT" "$TMP_CONFIG"
+}
+trap cleanup EXIT
+
+fetch_file() {
+  local url="$1"
+  local out="$2"
+
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$url" -o "$out"
+    return
+  fi
+
+  if command -v wget >/dev/null 2>&1; then
+    wget -qO "$out" "$url"
+    return
+  fi
+
+  echo "未检测到 curl 或 wget，正在尝试安装 wget..."
+  apt update && apt install -y wget
+  wget -qO "$out" "$url"
+}
 
 if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
   echo "请使用 root 运行安装脚本。"
@@ -14,12 +38,16 @@ if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
 fi
 
 mkdir -p "$INSTALL_DIR"
-install -m 755 "$SCRIPT_SRC" "$INSTALL_BIN"
-if [[ ! -f "$INSTALL_CFG" ]]; then
-  install -m 644 "$CONFIG_SRC" "$INSTALL_CFG"
+
+fetch_file "$REPO_RAW_BASE/debian12-upload-limit.sh" "$TMP_SCRIPT"
+fetch_file "$REPO_RAW_BASE/upload-limit.conf" "$TMP_CONFIG"
+
+install -m 755 "$TMP_SCRIPT" "$INSTALL_BIN"
+if [[ ! -f "$CONFIG_PATH" ]]; then
+  install -m 644 "$TMP_CONFIG" "$CONFIG_PATH"
 fi
 
 echo "安装完成。"
 echo "命令：$INSTALL_BIN"
-echo "配置：$INSTALL_CFG"
+echo "配置：$CONFIG_PATH"
 echo "运行：limit-up"

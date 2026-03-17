@@ -17,6 +17,25 @@
 
 ![状态查看](./assets/status.png)
 
+## 快速开始
+
+### 使用 wget 一键安装
+
+```bash
+wget -O- https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/install.sh | bash
+```
+
+### 使用 curl 一键安装
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/install.sh | bash
+```
+
+### 安装完成后运行
+
+```bash
+sudo limit-up
+```
 
 ## 功能特点
 
@@ -30,6 +49,36 @@
 - 安装 `systemd` 开机自动恢复服务
 - 移除自动恢复服务
 - 查看服务状态
+
+## 一键安装（wget / curl 版）
+
+推荐任选其一：
+
+### wget
+
+```bash
+wget -O- https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/install.sh | bash
+```
+
+### curl
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/install.sh | bash
+```
+
+## 一键更新（wget / curl 版）
+
+### wget
+
+```bash
+wget -O- https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/update.sh | bash
+```
+
+### curl
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/update.sh | bash
+```
 
 ## 菜单功能
 
@@ -61,7 +110,8 @@
 
 - `debian12-upload-limit.sh`：主脚本
 - `upload-limit.conf`：配置文件模板
-- `install.sh`：安装脚本
+- `install.sh`：一键安装脚本（自动检测 curl / wget）
+- `update.sh`：一键更新脚本（自动检测 curl / wget）
 - `uninstall.sh`：卸载脚本
 - `assets/`：项目截图目录
 - `CHANGELOG.md`：更新日志
@@ -70,12 +120,12 @@
 - `LICENSE`：MIT 许可证
 - `README.md`：项目说明
 
-## 安装方式
+## 手动安装方式
 
 先赋予执行权限：
 
 ```bash
-chmod +x install.sh debian12-upload-limit.sh uninstall.sh
+chmod +x install.sh debian12-upload-limit.sh uninstall.sh update.sh
 ```
 
 执行安装：
