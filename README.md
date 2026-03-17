@@ -37,6 +37,8 @@ curl -fsSL https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/install.
 sudo limit-up
 ```
 
+> 安装脚本会自动检测并补装运行依赖（如 `iproute2`，用于提供 `tc` 命令）。
+
 ## 功能特点
 
 - 查看所有网卡
@@ -110,7 +112,7 @@ curl -fsSL https://raw.githubusercontent.com/FIXUAI/limit-up-panel/main/update.s
 
 - `debian12-upload-limit.sh`：主脚本
 - `upload-limit.conf`：配置文件模板
-- `install.sh`：一键安装脚本（自动检测 curl / wget）
+- `install.sh`：一键安装脚本（自动检测 curl / wget，并补装依赖）
 - `update.sh`：一键更新脚本（自动检测 curl / wget）
 - `uninstall.sh`：卸载脚本
 - `assets/`：项目截图目录

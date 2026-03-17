@@ -28,8 +28,42 @@ fetch_file() {
   fi
 
   echo "未检测到 curl 或 wget，正在尝试安装 wget..."
-  apt update && apt install -y wget
+  apt update
+  apt install -y wget
   wget -qO "$out" "$url"
+}
+
+ensure_runtime_deps() {
+  local need_update=0
+  local packages=()
+
+  if ! command -v tc >/dev/null 2>&1 || ! command -v ip >/dev/null 2>&1; then
+    packages+=(iproute2)
+    need_update=1
+  fi
+
+  if ! command -v grep >/dev/null 2>&1; then
+    packages+=(grep)
+    need_update=1
+  fi
+
+  if ! command -v sed >/dev/null 2>&1; then
+    packages+=(sed)
+    need_update=1
+  fi
+
+  if ! command -v systemctl >/dev/null 2>&1; then
+    packages+=(systemd)
+    need_update=1
+  fi
+
+  if [[ ${#packages[@]} -gt 0 ]]; then
+    echo "正在安装运行依赖：${packages[*]}"
+    if [[ $need_update -eq 1 ]]; then
+      apt update
+    fi
+    apt install -y "${packages[@]}"
+  fi
 }
 
 if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
@@ -37,6 +71,7 @@ if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
   exit 1
 fi
 
+ensure_runtime_deps
 mkdir -p "$INSTALL_DIR"
 
 fetch_file "$REPO_RAW_BASE/debian12-upload-limit.sh" "$TMP_SCRIPT"
