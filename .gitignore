@@ -1,0 +1,13 @@
+# shell
+*.log
+
+# editor
+.vscode/
+.idea/
+
+# runtime / local config
+*.swp
+*.swo
+
+# optional local test copies
+/tmp/
